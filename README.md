@@ -14,3 +14,19 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+Section.data
+hello : d  'Hello, World!',_10
+hellolength: equ _$-hello
+
+Section .text
+global _start
+
+_start:
+Mov_eax, 4
+Mov ebx, 1
+Mov ecx, hello
+Mov edx, hellolength
+
+int 80h
+mov wax,1
+Mov ebx, 0
